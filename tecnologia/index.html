@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tecnología e IA · Cuaderno de conceptos</title>
+<meta name="description" content="Cuaderno de conceptos de tecnología, inteligencia artificial y arquitectura de integración.">
+<style>
+:root{--bg:#f7f9fc;--surface:#fff;--text:#17202b;--muted:#5d6d80;--border:#dce5ef;--accent:#1756b8;--accent-soft:#eaf1fc;--green:#177245;--green-soft:#eaf6ef;--radius:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+header{background:linear-gradient(135deg,#0f2c56,#1756b8 60%,#2f7de1);color:#fff;padding:56px 20px 44px}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+header .wrap{padding:0}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:700;opacity:.85}
+h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.12;margin:.25em 0}
+.lede{font-size:1.12rem;max-width:42em;opacity:.95}
+nav{position:sticky;top:0;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);z-index:5}
+nav .wrap{display:flex;gap:18px;overflow-x:auto;padding-top:12px;padding-bottom:12px}
+nav a{color:var(--muted);text-decoration:none;font-weight:600;white-space:nowrap}nav a:hover{color:var(--accent)}
+main{padding:34px 0 72px}
+h2{font-size:1.65rem;margin:2.2em 0 .6em}h3{font-size:1.22rem;margin:0 0 .4em}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px 24px;margin:16px 0;box-shadow:0 2px 10px rgb(20 45 80/.05)}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.78rem;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.tag.green{background:var(--green-soft);color:var(--green)}
+.meta{color:var(--muted)}ul,ol{padding-left:1.25em}li{margin:.35em 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.grid .card{margin:0}
+.idea{border-left:4px solid var(--accent);background:var(--accent-soft);padding:14px 18px;border-radius:0 12px 12px 0;margin:16px 0}
+a{color:var(--accent)}footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font-size:.92rem}
+@media(prefers-color-scheme:dark){:root{--bg:#0e141c;--surface:#16202c;--text:#e8eef6;--muted:#9db0c4;--border:#26364a;--accent:#8ab8ff;--accent-soft:#1a2c47;--green:#7bd8a8;--green-soft:#173527}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">Cuaderno de aprendizaje</div>
+<h1>Tecnología e IA</h1>
+<p class="lede">Conceptos de inteligencia artificial, arquitectura de integración y nuevas formas de trabajar, revisados poco a poco y guardados aquí para consultarlos.</p>
+</div></header>
+
+<nav><div class="wrap">
+<a href="#temario">Temario</a><a href="#agentes">Agentes con límites</a><a href="#sdlc">SDLC agéntico</a><a href="#glosario">Glosario</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="temario">
+<h2>Temario</h2>
+<p class="meta">Orden de estudio: primero IA aplicada, después el resto de bloques de arquitectura.</p>
+<div class="grid">
+<div class="card"><span class="tag">Bloque 1 · En curso</span><h3>IA aplicada y forma de trabajar</h3><p>Bucles de agentes, MCP y herramientas, evals, ingeniería de contexto, RAG, desarrollo guiado por especificaciones, seguridad y gobierno de agentes.</p></div>
+<div class="card"><span class="tag">Bloque 2</span><h3>Sistemas distribuidos y resiliencia</h3><p>Timeouts, reintentos con backoff y jitter, circuit breakers, bulkheads, caídas en cascada y presupuestos de reintento.</p></div>
+<div class="card"><span class="tag">Bloque 3</span><h3>Integración y eventos</h3><p>API síncrona, colas y eventos, ficheros, idempotencia, DLQ y replay, outbox, contratos y esquemas.</p></div>
+<div class="card"><span class="tag">Bloque 4</span><h3>Datos</h3><p>Consistencia fuerte y eventual, fuente de verdad, reconciliación, CDC y modelos de lectura y escritura.</p></div>
+<div class="card"><span class="tag">Bloque 5</span><h3>Cloud y plataforma</h3><p>Platform engineering, autoservicio frente a gobierno, golden paths, infraestructura como código, costes y límites.</p></div>
+<div class="card"><span class="tag">Bloque 6</span><h3>Seguridad en integraciones</h3><p>Autenticar, autorizar, firmar y no repudio; OAuth 2.0, mTLS, secretos y amenazas con terceros.</p></div>
+<div class="card"><span class="tag">Bloque 7</span><h3>Observabilidad</h3><p>Logs, métricas y trazas; SLI, SLO y presupuestos de error; alertas que merecen despertar a alguien.</p></div>
+<div class="card"><span class="tag">Bloque 8</span><h3>Gobierno de APIs avanzado</h3><p>Automatización del gobierno, compatibilidad, ciclo de vida, retirada de versiones y APIs consumidas por agentes.</p></div>
+</div>
+</section>
+
+<section id="agentes">
+<h2>Agentes con identidad, límites y aprobación humana</h2>
+<p class="meta">Radar del 16 de diciembre de 2026.</p>
+
+<div class="card">
+<span class="tag green">Concepto</span>
+<h3>Identidad propia del agente</h3>
+<p>Los agentes especializados de equipo de Google, llamados <em>minis</em>, reciben su propia identidad corporativa verificada, con cuenta y correo propios. Empiezan con cero acceso a datos privados y solo ven lo que se les comparte explícitamente. Llevan propietario humano designado, registro de agentes, acceso de mínimo privilegio y aprobación humana antes de acciones sensibles.</p>
+<div class="idea"><strong>Idea clave:</strong> un agente se gobierna como un actor más del sistema, igual que un tercero que se integra: identidad propia, cero acceso por defecto, permisos acotados y trazabilidad de cada acción.</div>
+</div>
+
+<div class="card">
+<span class="tag green">Concepto</span>
+<h3>Preparar no es ejecutar</h3>
+<p>Nubank permite conectar asistentes de IA a la cuenta del cliente mediante MCP para consultar información y preparar pagos. La frontera es clara: el agente prepara la operación y el cliente la revisa y aprueba en la app; el agente no puede completarla por su cuenta.</p>
+<div class="idea"><strong>Idea clave:</strong> en operaciones sensibles, la propuesta puede ser automática, pero la autorización es humana y por operación.</div>
+</div>
+
+<div class="card">
+<span class="tag green">Concepto</span>
+<h3>Autonomía larga, cercado fuerte</h3>
+<p>Los modos persistentes permiten a un agente trabajar durante horas en una misma petición. La contrapartida es una mayor tendencia a seguir adelante tras una advertencia. Cuanto más tiempo actúa sin supervisión, más necesarios son el sandbox, los límites de coste y alcance, el registro de acciones y los criterios de parada.</p>
+</div>
+
+<div class="card">
+<h3>Marco de límites seguros para un agente</h3>
+<ul>
+<li><strong>Lectura autónoma</strong> solo sin datos sensibles.</li>
+<li><strong>Escritura</strong> con aprobación humana explícita: el agente prepara, la persona autoriza.</li>
+<li><strong>Producción</strong> fuera de su alcance directo; los cambios llegan por el proceso normal de revisión y despliegue.</li>
+<li><strong>Identidad propia</strong> para que cada acción sea atribuible.</li>
+<li><strong>Auditoría y límites</strong> de coste, tiempo y alcance.</li>
+</ul>
+</div>
+</section>
+
+<section id="sdlc">
+<h2>SDLC agéntico</h2>
+<div class="card">
+<p>Las empresas que más usan agentes de código ven multiplicarse el volumen de pull requests. La respuesta no es revisar todo a mano, sino revisión automatizada como norma y revisión humana según el riesgo del cambio, junto con contexto consolidado para que los agentes trabajen con buena información.</p>
+<div class="idea"><strong>Idea clave:</strong> el cuello de botella se mueve de escribir código a revisarlo, verificarlo y gobernarlo.</div>
+<p class="meta">Lectura: <a href="https://blog.engflow.com/2026/12/15/embrace-the-duality-agentic-sdlc-notes-from-sf-and-seattle/">Notas sobre SDLC agéntico, EngFlow</a>.</p>
+</div>
+</section>
+
+<section id="glosario">
+<h2>Glosario mínimo</h2>
+<div class="grid">
+<div class="card"><h3>Agente</h3><p>Sistema que persigue un objetivo en varios pasos: planifica, usa herramientas, observa resultados y decide el siguiente paso.</p></div>
+<div class="card"><h3>Bucle de agente</h3><p>El ciclo planificar, actuar, observar y verificar, con una condición clara de parada.</p></div>
+<div class="card"><h3>MCP</h3><p>Model Context Protocol: estándar para conectar asistentes de IA con herramientas y datos externos.</p></div>
+<div class="card"><h3>Mínimo privilegio</h3><p>Dar a cada actor solo los permisos imprescindibles para su tarea, ni uno más.</p></div>
+<div class="card"><h3>Evals</h3><p>Evaluaciones sistemáticas de la calidad y seguridad de un sistema de IA, con casos y métricas repetibles.</p></div>
+<div class="card"><h3>RAG</h3><p>Generación aumentada por recuperación: el modelo responde apoyándose en documentos recuperados en el momento.</p></div>
+</div>
+</section>
+
+</main>
+<footer><div class="wrap">Cuaderno vivo: se actualiza con cada sesión de estudio. Última actualización: 16 de diciembre de 2026.</div></footer>
+</body>
+</html>
