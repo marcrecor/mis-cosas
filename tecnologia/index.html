@@ -39,7 +39,7 @@ a{color:var(--accent)}footer{border-top:1px solid var(--border);padding:26px 0;c
 </div></header>
 
 <nav><div class="wrap">
-<a href="#temario">Temario</a><a href="#agentes">Agentes con límites</a><a href="#sdlc">SDLC agéntico</a><a href="#glosario">Glosario</a>
+<a href="#temario">Temario</a><a href="#orientacion">Cómo se trabaja con IA</a><a href="#agentes">Agentes con límites</a><a href="#sdlc">SDLC agéntico</a><a href="#glosario">Glosario</a>
 </div></nav>
 
 <main class="wrap">
@@ -56,6 +56,58 @@ a{color:var(--accent)}footer{border-top:1px solid var(--border);padding:26px 0;c
 <div class="card"><span class="tag">Bloque 6</span><h3>Seguridad en integraciones</h3><p>Autenticar, autorizar, firmar y no repudio; OAuth 2.0, mTLS, secretos y amenazas con terceros.</p></div>
 <div class="card"><span class="tag">Bloque 7</span><h3>Observabilidad</h3><p>Logs, métricas y trazas; SLI, SLO y presupuestos de error; alertas que merecen despertar a alguien.</p></div>
 <div class="card"><span class="tag">Bloque 8</span><h3>Gobierno de APIs avanzado</h3><p>Automatización del gobierno, compatibilidad, ciclo de vida, retirada de versiones y APIs consumidas por agentes.</p></div>
+</div>
+</section>
+
+<section id="orientacion">
+<h2>Cómo se trabaja hoy con IA: asistente, flujo y agente</h2>
+<p class="meta">Sesión de orientación del 17 de diciembre de 2026.</p>
+
+<div class="card">
+<span class="tag green">Mapa</span>
+<h3>Cuatro niveles de autonomía</h3>
+<ul>
+<li><strong>Modelo en un chat:</strong> responde a cada mensaje; la persona decide cada paso y aporta el contexto.</li>
+<li><strong>Asistente:</strong> además de responder, puede consultar fuentes o ejecutar acciones puntuales que la persona pide, paso a paso.</li>
+<li><strong>Flujo automatizado (<em>workflow</em>):</strong> pasos fijos definidos de antemano, con llamadas a un modelo en algunos de ellos. Predecible y fácil de auditar; si el caso se sale del guion, se detiene.</li>
+<li><strong>Agente:</strong> recibe un objetivo y decide sobre la marcha qué pasos dar y qué herramientas usar, observando resultados hasta cumplirlo o hasta una condición de parada.</li>
+</ul>
+<div class="idea"><strong>Idea clave:</strong> más autonomía no es mejor por defecto. Se elige el nivel mínimo que resuelve el problema: cuanto más decide el sistema, más importan los límites, la verificación y la trazabilidad.</div>
+</div>
+
+<div class="card">
+<span class="tag green">Concepto</span>
+<h3>El bucle de un agente</h3>
+<ol>
+<li><strong>Objetivo:</strong> qué hay que conseguir y con qué restricciones.</li>
+<li><strong>Contexto:</strong> la información que el modelo ve en ese momento: instrucciones, documentos, resultados anteriores.</li>
+<li><strong>Plan y acción:</strong> decide el siguiente paso y, si hace falta, llama a una herramienta.</li>
+<li><strong>Observación:</strong> recibe el resultado de la herramienta y lo incorpora al contexto.</li>
+<li><strong>Verificación:</strong> comprueba si el resultado cumple el objetivo o necesita otro paso.</li>
+<li><strong>Parada:</strong> termina al cumplir el objetivo, al agotar un límite de pasos, tiempo o coste, o al pedir aprobación humana.</li>
+</ol>
+<p>Sin condición de parada y sin verificación, un bucle puede repetir acciones, gastar sin control o dar por bueno un resultado incorrecto.</p>
+</div>
+
+<div class="card">
+<span class="tag green">Concepto</span>
+<h3>Herramientas: donde la IA toca el mundo real</h3>
+<p>Una herramienta es una capacidad externa que el modelo puede invocar con parámetros: buscar en documentos, consultar una API, leer un fichero o crear un borrador. El modelo propone la llamada; el sistema que lo rodea la ejecuta, aplica permisos y devuelve el resultado. Por eso el diseño de herramientas —qué puede hacer cada una, con qué permisos y qué devuelve— es una decisión de arquitectura, no un detalle.</p>
+<ul>
+<li><strong>Lectura y escritura separadas:</strong> consultar suele ser seguro; modificar exige más control.</li>
+<li><strong>Permisos por herramienta:</strong> mínimo privilegio también aquí.</li>
+<li><strong>Resultados verificables:</strong> la herramienta devuelve datos comprobables, no solo texto convincente.</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Qué puede ir solo y qué necesita a una persona</h3>
+<ul>
+<li><strong>Autónomo razonable:</strong> resumir, clasificar, buscar, comparar documentos y preparar borradores sin datos sensibles.</li>
+<li><strong>Con aprobación humana:</strong> enviar, publicar, modificar datos o ejecutar operaciones con efecto externo.</li>
+<li><strong>Fuera de alcance directo:</strong> acciones irreversibles o en entornos críticos sin pasar por el proceso normal de revisión.</li>
+</ul>
+<div class="idea"><strong>Idea clave:</strong> la frontera no la marca lo que el modelo sabe hacer, sino el coste de que se equivoque: reversibilidad, sensibilidad de los datos y alcance del efecto.</div>
 </div>
 </section>
 
@@ -113,10 +165,17 @@ a{color:var(--accent)}footer{border-top:1px solid var(--border);padding:26px 0;c
 <div class="card"><h3>Mínimo privilegio</h3><p>Dar a cada actor solo los permisos imprescindibles para su tarea, ni uno más.</p></div>
 <div class="card"><h3>Evals</h3><p>Evaluaciones sistemáticas de la calidad y seguridad de un sistema de IA, con casos y métricas repetibles.</p></div>
 <div class="card"><h3>RAG</h3><p>Generación aumentada por recuperación: el modelo responde apoyándose en documentos recuperados en el momento.</p></div>
+<div class="card"><h3>Asistente</h3><p>Sistema que ayuda paso a paso a petición de la persona, sin perseguir un objetivo por su cuenta durante varios pasos.</p></div>
+<div class="card"><h3>Flujo automatizado</h3><p>Secuencia de pasos fijos definidos de antemano; puede incluir llamadas a un modelo, pero el camino no lo decide el modelo.</p></div>
+<div class="card"><h3>Contexto</h3><p>Todo lo que el modelo ve al responder: instrucciones, conversación, documentos y resultados de herramientas. Su calidad decide gran parte de la calidad de la respuesta.</p></div>
+<div class="card"><h3>Herramienta</h3><p>Capacidad externa invocable por el modelo con parámetros, como buscar, consultar una API o crear un borrador; el sistema anfitrión la ejecuta con sus permisos.</p></div>
+<div class="card"><h3>Human in the loop</h3><p>Persona que revisa y aprueba en los puntos sensibles antes de que una acción tenga efecto.</p></div>
+<div class="card"><h3>Guardrails</h3><p>Controles que limitan lo que un sistema de IA puede hacer o decir: permisos, validaciones, límites de coste y criterios de parada.</p></div>
+<div class="card"><h3>Sandbox</h3><p>Entorno aislado donde un agente puede actuar sin afectar a sistemas reales.</p></div>
 </div>
 </section>
 
 </main>
-<footer><div class="wrap">Cuaderno vivo: se actualiza con cada sesión de estudio. Última actualización: 16 de diciembre de 2026.</div></footer>
+<footer><div class="wrap">Cuaderno vivo: se actualiza con cada sesión de estudio. Última actualización: 17 de diciembre de 2026.</div></footer>
 </body>
 </html>
