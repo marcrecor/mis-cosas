@@ -39,7 +39,7 @@ a{color:var(--accent)}footer{border-top:1px solid var(--border);padding:26px 0;c
 </div></header>
 
 <nav><div class="wrap">
-<a href="#temario">Temario</a><a href="#orientacion">Cómo se trabaja con IA</a><a href="#agentes">Agentes con límites</a><a href="#sdlc">SDLC agéntico</a><a href="#glosario">Glosario</a>
+<a href="#temario">Temario</a><a href="#orientacion">Cómo se trabaja con IA</a><a href="#agentes">Agentes con límites</a><a href="#sdlc">SDLC agéntico</a><a href="#revision">Revisión por riesgo</a><a href="#glosario">Glosario</a>
 </div></nav>
 
 <main class="wrap">
@@ -156,6 +156,40 @@ a{color:var(--accent)}footer{border-top:1px solid var(--border);padding:26px 0;c
 </div>
 </section>
 
+<section id="revision">
+<h2>Revisión por riesgo y repaso espaciado</h2>
+<p class="meta">Sesión de repaso del 18 de diciembre de 2026.</p>
+
+<div class="card">
+<span class="tag green">Metodología</span>
+<h3>Revisar según el riesgo, no todo igual</h3>
+<p>Cuando los agentes multiplican el volumen de cambios, revisar todo a mano con la misma intensidad se convierte en el cuello de botella. La práctica que emerge en equipos grandes es clasificar cada cambio por riesgo y ajustar la revisión: automatizada como norma, humana donde el coste de equivocarse es alto.</p>
+<ul>
+<li><strong>Riesgo bajo</strong> (documentación, borradores, clasificaciones): revisión automatizada y muestreo humano.</li>
+<li><strong>Riesgo medio</strong> (cambios compatibles en contratos o configuraciones revisables): revisión humana asíncrona antes de aplicar.</li>
+<li><strong>Riesgo alto</strong> (operaciones con dinero, datos sensibles o efecto en producción): aprobación humana explícita por operación y registro auditable de quién aprobó qué.</li>
+</ul>
+<div class="idea"><strong>Idea clave:</strong> la misma lógica que decide cuánta autonomía merece un agente decide cuánta revisión merece su trabajo: reversibilidad, sensibilidad de los datos y alcance del efecto.</div>
+</div>
+
+<div class="card">
+<span class="tag green">Concepto</span>
+<h3>Repaso espaciado</h3>
+<p>Recuperar un concepto de memoria días después de verlo —responder sin mirar y comprobar después— fija el aprendizaje mucho mejor que releerlo. El error al recuperar también enseña: señala exactamente qué parte no quedó clara.</p>
+</div>
+
+<div class="card">
+<h3>Marco completo para evaluar un agente</h3>
+<ol>
+<li><strong>Nivel mínimo:</strong> ¿basta un flujo fijo o hace falta un agente que decida?</li>
+<li><strong>Identidad y permisos:</strong> actor propio, cero acceso por defecto, mínimo privilegio por herramienta.</li>
+<li><strong>Bucle:</strong> ¿cómo verifica su resultado, cuándo para y qué hace si una herramienta falla?</li>
+<li><strong>Frontera:</strong> prepara de forma autónoma; ejecuta solo con aprobación humana si hay dinero, datos sensibles o producción.</li>
+<li><strong>Revisión por riesgo:</strong> automatizada en lo bajo, humana explícita en lo alto, con auditoría.</li>
+</ol>
+</div>
+</section>
+
 <section id="glosario">
 <h2>Glosario mínimo</h2>
 <div class="grid">
@@ -176,6 +210,6 @@ a{color:var(--accent)}footer{border-top:1px solid var(--border);padding:26px 0;c
 </section>
 
 </main>
-<footer><div class="wrap">Cuaderno vivo: se actualiza con cada sesión de estudio. Última actualización: 17 de diciembre de 2026.</div></footer>
+<footer><div class="wrap">Cuaderno vivo: se actualiza con cada sesión de estudio. Última actualización: 18 de diciembre de 2026.</div></footer>
 </body>
 </html>
