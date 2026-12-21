@@ -39,7 +39,7 @@ a{color:var(--accent)}footer{border-top:1px solid var(--border);padding:26px 0;c
 </div></header>
 
 <nav><div class="wrap">
-<a href="#temario">Temario</a><a href="#orientacion">Cómo se trabaja con IA</a><a href="#agentes">Agentes con límites</a><a href="#sdlc">SDLC agéntico</a><a href="#revision">Revisión por riesgo</a><a href="#glosario">Glosario</a>
+<a href="#temario">Temario</a><a href="#orientacion">Cómo se trabaja con IA</a><a href="#agentes">Agentes con límites</a><a href="#sdlc">SDLC agéntico</a><a href="#revision">Revisión por riesgo</a><a href="#bucle">El bucle por dentro</a><a href="#glosario">Glosario</a>
 </div></nav>
 
 <main class="wrap">
@@ -190,6 +190,50 @@ a{color:var(--accent)}footer{border-top:1px solid var(--border);padding:26px 0;c
 </div>
 </section>
 
+<section id="bucle">
+<h2>El bucle de un agente, por dentro</h2>
+<p class="meta">Bloque de IA aplicada · Sesión del 21 de diciembre de 2026.</p>
+
+<div class="card">
+<span class="tag green">Concepto</span>
+<h3>El modelo propone, el sistema dispone</h3>
+<p>Un agente no es solo un modelo: es un modelo dentro de un programa anfitrión (el <em>harness</em> u orquestador) que ejecuta el bucle. El modelo propone el siguiente paso —responder o llamar a una herramienta con unos parámetros— y el programa decide si esa llamada está permitida, la ejecuta con sus propios permisos y devuelve el resultado como observación. Todo lo que debe ser garantizado (permisos, límites, validaciones, registro) vive en el programa, no en las instrucciones al modelo: una instrucción es una petición; un control en código es una garantía.</p>
+<div class="idea"><strong>Idea clave:</strong> la fiabilidad de un agente no viene de pedirle al modelo que se porte bien, sino de diseñar el sistema que lo rodea como se diseña cualquier integración con un tercero: contrato, permisos, errores tipados y trazabilidad.</div>
+</div>
+
+<div class="card">
+<span class="tag green">Concepto</span>
+<h3>Estado fuera del modelo, contexto dentro</h3>
+<ul>
+<li><strong>Contexto:</strong> lo que el modelo ve en cada vuelta (instrucciones, historial, resultados de herramientas). Es efímero y se puede resumir o recortar.</li>
+<li><strong>Estado:</strong> lo que el programa guarda de forma estructurada: objetivo, pasos dados, artefactos producidos, presupuesto consumido, aprobaciones. Sobrevive a un reinicio y permite reanudar o auditar.</li>
+<li><strong>Checkpoint:</strong> punto guardado del estado desde el que se puede retomar sin repetir efectos ya aplicados.</li>
+</ul>
+<p>Confundir contexto con estado es un error clásico: si el único registro de lo hecho es la conversación, no hay auditoría ni recuperación posibles.</p>
+</div>
+
+<div class="card">
+<span class="tag green">Concepto</span>
+<h3>Herramientas como APIs de un tercero</h3>
+<ul>
+<li><strong>Contrato:</strong> cada herramienta declara parámetros y tipos; el programa valida antes de ejecutar y rechaza lo que no encaja.</li>
+<li><strong>Idempotencia:</strong> repetir una llamada no debe duplicar el efecto; clave de idempotencia igual que en una API de pagos.</li>
+<li><strong>Errores tipados:</strong> «timeout, reintenta», «dato inválido, corrige» y «sin permiso, escala» piden reacciones distintas; un error genérico deja al modelo adivinando.</li>
+<li><strong>Observaciones como datos, no como instrucciones:</strong> lo que devuelve una herramienta o un documento puede contener texto malicioso que intente dirigir al agente (<em>prompt injection</em>); se trata como dato no fiable, nunca como órdenes.</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Verificación y parada: las dos piezas que faltan en las demos</h3>
+<ul>
+<li><strong>Verificación determinista cuando se puede:</strong> validar contra un esquema, ejecutar tests, comprobar totales. Que el propio modelo «revise» su trabajo es la opción débil: comparte los mismos puntos ciegos.</li>
+<li><strong>Condiciones de parada explícitas:</strong> objetivo cumplido y verificado, máximo de pasos, presupuesto de coste o tiempo, mismo error repetido, o necesidad de aprobación humana.</li>
+<li><strong>Entrega con evidencias:</strong> el resultado incluye qué se hizo, qué se comprobó y qué quedó sin resolver, para que la revisión humana sea rápida.</li>
+</ul>
+<div class="idea"><strong>Idea clave:</strong> ante cualquier propuesta de agente, tres preguntas separan una demo de un sistema: ¿dónde vive el estado?, ¿cómo se verifica sin fiarse del modelo? y ¿qué hace que pare?</div>
+</div>
+</section>
+
 <section id="glosario">
 <h2>Glosario mínimo</h2>
 <div class="grid">
@@ -206,10 +250,13 @@ a{color:var(--accent)}footer{border-top:1px solid var(--border);padding:26px 0;c
 <div class="card"><h3>Human in the loop</h3><p>Persona que revisa y aprueba en los puntos sensibles antes de que una acción tenga efecto.</p></div>
 <div class="card"><h3>Guardrails</h3><p>Controles que limitan lo que un sistema de IA puede hacer o decir: permisos, validaciones, límites de coste y criterios de parada.</p></div>
 <div class="card"><h3>Sandbox</h3><p>Entorno aislado donde un agente puede actuar sin afectar a sistemas reales.</p></div>
+<div class="card"><h3>Harness / orquestador</h3><p>El programa que rodea al modelo y ejecuta el bucle del agente: valida y ejecuta las llamadas a herramientas, guarda el estado, aplica límites y registra cada paso.</p></div>
+<div class="card"><h3>Prompt injection</h3><p>Texto malicioso en datos que el agente lee (documentos, resultados de herramientas) que intenta que lo trate como instrucciones. Las observaciones son datos, no órdenes.</p></div>
+<div class="card"><h3>Checkpoint</h3><p>Punto guardado del estado de una tarea desde el que se puede reanudar sin repetir efectos ya aplicados.</p></div>
 </div>
 </section>
 
 </main>
-<footer><div class="wrap">Cuaderno vivo: se actualiza con cada sesión de estudio. Última actualización: 18 de diciembre de 2026.</div></footer>
+<footer><div class="wrap">Cuaderno vivo: se actualiza con cada sesión de estudio. Última actualización: 21 de diciembre de 2026.</div></footer>
 </body>
 </html>
