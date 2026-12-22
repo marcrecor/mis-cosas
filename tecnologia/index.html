@@ -39,7 +39,7 @@ a{color:var(--accent)}footer{border-top:1px solid var(--border);padding:26px 0;c
 </div></header>
 
 <nav><div class="wrap">
-<a href="#temario">Temario</a><a href="#orientacion">Cómo se trabaja con IA</a><a href="#agentes">Agentes con límites</a><a href="#sdlc">SDLC agéntico</a><a href="#revision">Revisión por riesgo</a><a href="#bucle">El bucle por dentro</a><a href="#glosario">Glosario</a>
+<a href="#temario">Temario</a><a href="#orientacion">Cómo se trabaja con IA</a><a href="#agentes">Agentes con límites</a><a href="#sdlc">SDLC agéntico</a><a href="#revision">Revisión por riesgo</a><a href="#bucle">El bucle por dentro</a><a href="#criterio">Agente o flujo fijo</a><a href="#glosario">Glosario</a>
 </div></nav>
 
 <main class="wrap">
@@ -234,6 +234,40 @@ a{color:var(--accent)}footer{border-top:1px solid var(--border);padding:26px 0;c
 </div>
 </section>
 
+<section id="criterio">
+<h2>Agente, flujo fijo o híbrido: criterio de elección</h2>
+<p class="meta">Bloque de IA aplicada · Sesión del 22 de diciembre de 2026.</p>
+
+<div class="card">
+<span class="tag green">Criterio</span>
+<h3>La pregunta no es «¿puede hacerlo un agente?», sino «¿qué compro y qué pago?»</h3>
+<p>Un agente compra flexibilidad: decide el camino sobre la marcha ante entradas heterogéneas que nadie enumeró. A cambio paga en previsibilidad (el mismo caso puede recorrer pasos distintos), latencia y coste variables, superficie de seguridad mayor (más herramientas, más texto no fiable en el contexto) y una verificación más difícil, porque no hay un único camino correcto que testear: hacen falta evaluaciones con casos y métricas, no solo tests.</p>
+<div class="idea"><strong>Idea clave:</strong> la autonomía es un coste que se paga por flexibilidad. Si el camino se puede enumerar, enumerarlo es más barato, más auditable y más fácil de defender.</div>
+</div>
+
+<div class="card">
+<span class="tag green">Criterio</span>
+<h3>Cuándo gana cada opción</h3>
+<ul>
+<li><strong>Código determinista:</strong> reglas conocidas y estables (validar un formato, aplicar una tabla de códigos de error). Sin modelo: es lo más barato y lo único totalmente previsible.</li>
+<li><strong>Flujo fijo con nodos de IA:</strong> los pasos se conocen, pero algún paso es difuso (clasificar un texto libre, extraer datos de un documento). El programa manda en el camino; el modelo solo opina dentro de un nodo acotado, con salida validada contra un esquema.</li>
+<li><strong>Agente:</strong> el camino no se puede enumerar de antemano, las entradas varían mucho, el resultado se puede verificar de forma barata y el error es tolerable o reversible, con aprobación humana donde no lo sea.</li>
+</ul>
+<p>Señales de sobreingeniería agéntica: pasos siempre iguales, necesidad de auditoría paso a paso idéntica, SLA estricto de latencia, o verificación imposible. Señales de que un flujo se queda corto: excepciones constantes que nadie previó y reglas que crecen sin parar para cubrir casos raros.</p>
+</div>
+
+<div class="card">
+<h3>El patrón que más se defiende: híbrido con escalado</h3>
+<ol>
+<li><strong>Determinista primero:</strong> lo que una regla resuelve, no lo toca un modelo.</li>
+<li><strong>Modelo acotado después:</strong> clasificación o extracción con salida estructurada y umbral de confianza.</li>
+<li><strong>Escalado por excepción:</strong> solo los casos dudosos pasan a un agente con más contexto o a una persona.</li>
+<li><strong>Registro de la decisión:</strong> qué ruta tomó cada caso y por qué, para auditar y para crear casos de evaluación.</li>
+</ol>
+<div class="idea"><strong>Idea clave:</strong> en una revisión de arquitectura, la defensa sólida no es «usamos un agente», sino «la autonomía está solo donde el camino no se puede enumerar, y cada nivel tiene su verificación y su salida de emergencia».</div>
+</div>
+</section>
+
 <section id="glosario">
 <h2>Glosario mínimo</h2>
 <div class="grid">
@@ -253,10 +287,12 @@ a{color:var(--accent)}footer{border-top:1px solid var(--border);padding:26px 0;c
 <div class="card"><h3>Harness / orquestador</h3><p>El programa que rodea al modelo y ejecuta el bucle del agente: valida y ejecuta las llamadas a herramientas, guarda el estado, aplica límites y registra cada paso.</p></div>
 <div class="card"><h3>Prompt injection</h3><p>Texto malicioso en datos que el agente lee (documentos, resultados de herramientas) que intenta que lo trate como instrucciones. Las observaciones son datos, no órdenes.</p></div>
 <div class="card"><h3>Checkpoint</h3><p>Punto guardado del estado de una tarea desde el que se puede reanudar sin repetir efectos ya aplicados.</p></div>
+<div class="card"><h3>Flujo con nodos de IA</h3><p>Flujo de pasos fijos donde el modelo solo actúa dentro de nodos acotados (clasificar, extraer, resumir) con salida validada; el programa decide el camino.</p></div>
+<div class="card"><h3>Escalado por excepción</h3><p>Patrón híbrido: primero reglas deterministas, después un modelo acotado, y solo los casos dudosos escalan a un agente o a una persona.</p></div>
 </div>
 </section>
 
 </main>
-<footer><div class="wrap">Cuaderno vivo: se actualiza con cada sesión de estudio. Última actualización: 21 de diciembre de 2026.</div></footer>
+<footer><div class="wrap">Cuaderno vivo: se actualiza con cada sesión de estudio. Última actualización: 22 de diciembre de 2026.</div></footer>
 </body>
 </html>
