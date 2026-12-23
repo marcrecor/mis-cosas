@@ -268,6 +268,36 @@ a{color:var(--accent)}footer{border-top:1px solid var(--border);padding:26px 0;c
 </div>
 </section>
 
+<section>
+<h2>Radar: credenciales para agentes, seguridad MCP y arquitectura del harness</h2>
+<p class="meta">Bloque de IA aplicada · Radar del 23 de diciembre de 2026.</p>
+
+<div class="card">
+<span class="tag">Payments</span>
+<h3>El agente no debería ver la credencial, solo ejercer un permiso acotado</h3>
+<p>Los pagos iniciados por agentes están creando una credencial específica: un token de red vinculado a la plataforma del agente, acompañado de un criptograma de un solo uso para la compra aprobada. La red de tarjetas reconoce así que quien inicia la compra es un agente, y el agente completa la operación sin manejar nunca el número de tarjeta en claro. Es el mismo principio que en cualquier integración con terceros: la credencial sensible vive en una bóveda (vault) con controles PCI, y al actor se le entrega un permiso limitado en alcance, importe y tiempo, no el secreto.</p>
+<div class="idea"><strong>Idea clave:</strong> diseñar para agentes no es darles las claves de siempre, sino credenciales propias, acotadas y revocables, con identidad distinguible en cada operación.</div>
+</div>
+
+<div class="card">
+<span class="tag">Seguridad</span>
+<h3>Un servidor MCP es una dependencia más, con sus vulnerabilidades</h3>
+<p>Los servidores MCP de referencia publican correcciones de seguridad como cualquier librería: fugas de credenciales en salidas de herramientas que el modelo lee, o lecturas de ficheros que pueden saturar la CPU del servidor. Dos lecciones: las salidas de una herramienta son datos que llegan al contexto (y a posibles registros), así que hay que redactar secretos antes de devolverlas; y un servidor MCP se gobierna como una dependencia de software, con inventario, versiones fijadas y parcheo, no como un accesorio del asistente.</p>
+</div>
+
+<div class="card">
+<span class="tag green">Criterio</span>
+<h3>Subir de modelo es un cambio, no una mejora gratuita</h3>
+<p>Cada generación de modelos llega con salvaguardas nuevas, cambios de comportamiento y notas de migración. Aunque el precio por token no cambie, el sistema completo puede comportarse distinto: respuestas que antes pasaban, ahora se bloquean o se desvían; parámetros que antes eran opcionales, ahora son obligatorios. Por eso el cambio de modelo se trata como un cambio de versión de un tercero crítico: se evalúa con casos propios (evals) antes de adoptarlo y se mantiene la capacidad de volver atrás.</p>
+</div>
+
+<div class="card">
+<h3>La arquitectura del harness también es inteligencia</h3>
+<p>La analogía con la arquitectura de computadores ayuda a diseñar el harness: el conjunto de herramientas es como el juego de instrucciones (pocas primitivas simples y componibles, estilo RISC, frente a decenas de herramientas especializadas); la ventana de contexto es una caché pequeña y cara, mientras que el estado completo vive fuera, en ficheros y sistemas; y el contexto que ve el modelo es una vista reconstruible de ese estado, no el registro completo. Cargar solo lo necesario, computar cerca de los datos y despertar al modelo para decidir, no para cada resultado intermedio, reduce coste y latencia.</p>
+<div class="idea"><strong>Idea clave:</strong> cambiar cómo un agente accede a su estado o qué operaciones tiene disponibles puede cambiar la calidad de sus respuestas tanto como cambiar de modelo.</div>
+</div>
+</section>
+
 <section id="glosario">
 <h2>Glosario mínimo</h2>
 <div class="grid">
@@ -289,10 +319,12 @@ a{color:var(--accent)}footer{border-top:1px solid var(--border);padding:26px 0;c
 <div class="card"><h3>Checkpoint</h3><p>Punto guardado del estado de una tarea desde el que se puede reanudar sin repetir efectos ya aplicados.</p></div>
 <div class="card"><h3>Flujo con nodos de IA</h3><p>Flujo de pasos fijos donde el modelo solo actúa dentro de nodos acotados (clasificar, extraer, resumir) con salida validada; el programa decide el camino.</p></div>
 <div class="card"><h3>Escalado por excepción</h3><p>Patrón híbrido: primero reglas deterministas, después un modelo acotado, y solo los casos dudosos escalan a un agente o a una persona.</p></div>
+<div class="card"><h3>Token agéntico</h3><p>Credencial de red de tarjetas emitida para compras iniciadas por un agente: identifica al agente ante la red y le permite pagar sin ver el número de tarjeta, normalmente junto a un criptograma de un solo uso.</p></div>
+<div class="card"><h3>Vault (bóveda de credenciales)</h3><p>Servicio que custodia credenciales sensibles (por ejemplo, tarjetas) bajo controles estrictos y entrega a cada actor solo permisos acotados, nunca el secreto en claro.</p></div>
 </div>
 </section>
 
 </main>
-<footer><div class="wrap">Cuaderno vivo: se actualiza con cada sesión de estudio. Última actualización: 22 de diciembre de 2026.</div></footer>
+<footer><div class="wrap">Cuaderno vivo: se actualiza con cada sesión de estudio. Última actualización: 23 de diciembre de 2026.</div></footer>
 </body>
 </html>
