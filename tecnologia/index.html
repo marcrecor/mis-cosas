@@ -298,6 +298,35 @@ a{color:var(--accent)}footer{border-top:1px solid var(--border);padding:26px 0;c
 </div>
 </section>
 
+<section>
+<h2>Práctica: diseñar un sistema híbrido defendible</h2>
+<p class="meta">Bloque de IA aplicada · Práctica y repaso del 24 de diciembre de 2026.</p>
+
+<div class="card">
+<span class="tag">Diseño</span>
+<h3>Un ADR obliga a decidir dónde vive la autonomía</h3>
+<p>Un registro de decisión de arquitectura (ADR) breve —contexto, decisión, alternativas descartadas y consecuencias— es una buena forma de cerrar el diseño de un sistema con IA. Para cada paso del proceso se decide si lo resuelve código determinista, un modelo acotado con salida estructurada, un agente con bucle o una persona. La decisión se defiende paso a paso, no en bloque: la autonomía solo aparece donde el camino no se puede enumerar de antemano.</p>
+<div class="idea"><strong>Idea clave:</strong> si no puedes decir qué verificación tiene cada nivel de autonomía y cómo se sale de él, el diseño aún no está cerrado.</div>
+</div>
+
+<div class="card">
+<span class="tag">Seguridad</span>
+<h3>Herramientas con contrato, permisos y errores tipados</h3>
+<p>Cada herramienta que un agente puede invocar se diseña como una API de un tercero: parámetros validados, operación idempotente cuando tenga efectos, errores tipados que el bucle pueda interpretar sin adivinar, y permisos de mínimo privilegio con identidad propia del agente. Las acciones irreversibles o con datos sensibles quedan fuera del alcance autónomo o exigen aprobación humana por operación. Las observaciones que devuelve una herramienta son datos no fiables: pueden contener instrucciones maliciosas (prompt injection) y nunca se tratan como órdenes.</p>
+</div>
+
+<div class="card">
+<span class="tag green">Criterio</span>
+<h3>Verificación determinista, parada explícita y evals</h3>
+<p>La autorrevisión del modelo no sustituye a la verificación del sistema: esquemas, reglas, pruebas en sandbox y comprobaciones de estado deciden si un paso es válido. El bucle necesita condiciones de parada explícitas —objetivo alcanzado, máximo de iteraciones, presupuesto de coste o tiempo, escalado a una persona— y un registro de la ruta tomada por cada caso. Ese registro alimenta el conjunto de evaluación (eval set): casos reales con resultado esperado que se ejecutan como una suite de regresión antes de cambiar de modelo, de prompt o de herramientas.</p>
+</div>
+
+<div class="card">
+<h3>Repaso espaciado: recuperar antes de releer</h3>
+<p>Repasar intentando responder de memoria antes de consultar la respuesta consolida mejor que releer el resumen. Las preguntas útiles son de decisión, no de definición: qué nivel de autonomía darías a este paso, qué verificarías de forma determinista, cuándo escalarías a una persona y qué caso añadirías al conjunto de evaluación tras un fallo.</p>
+</div>
+</section>
+
 <section id="glosario">
 <h2>Glosario mínimo</h2>
 <div class="grid">
@@ -321,10 +350,12 @@ a{color:var(--accent)}footer{border-top:1px solid var(--border);padding:26px 0;c
 <div class="card"><h3>Escalado por excepción</h3><p>Patrón híbrido: primero reglas deterministas, después un modelo acotado, y solo los casos dudosos escalan a un agente o a una persona.</p></div>
 <div class="card"><h3>Token agéntico</h3><p>Credencial de red de tarjetas emitida para compras iniciadas por un agente: identifica al agente ante la red y le permite pagar sin ver el número de tarjeta, normalmente junto a un criptograma de un solo uso.</p></div>
 <div class="card"><h3>Vault (bóveda de credenciales)</h3><p>Servicio que custodia credenciales sensibles (por ejemplo, tarjetas) bajo controles estrictos y entrega a cada actor solo permisos acotados, nunca el secreto en claro.</p></div>
+<div class="card"><h3>ADR</h3><p>Architecture Decision Record: documento breve que registra una decisión de arquitectura con su contexto, las alternativas consideradas y sus consecuencias.</p></div>
+<div class="card"><h3>Conjunto de evaluación (eval set)</h3><p>Colección de casos con resultado esperado que se ejecuta de forma repetible para comprobar si un cambio de modelo, prompt o herramientas mejora o empeora el sistema.</p></div>
 </div>
 </section>
 
 </main>
-<footer><div class="wrap">Cuaderno vivo: se actualiza con cada sesión de estudio. Última actualización: 23 de diciembre de 2026.</div></footer>
+<footer><div class="wrap">Cuaderno vivo: se actualiza con cada sesión de estudio. Última actualización: 24 de diciembre de 2026.</div></footer>
 </body>
 </html>
