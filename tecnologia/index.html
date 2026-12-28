@@ -327,6 +327,37 @@ a{color:var(--accent)}footer{border-top:1px solid var(--border);padding:26px 0;c
 </div>
 </section>
 
+<section>
+<h2>MCP y diseño de herramientas para agentes</h2>
+<p class="meta">Bloque de IA aplicada · Sesión del 28 de diciembre de 2026.</p>
+
+<div class="card">
+<span class="tag green">Concepto</span>
+<h3>MCP estandariza el enchufe, no el criterio</h3>
+<p>El Model Context Protocol (MCP) es un protocolo cliente-servidor para que una aplicación anfitriona conecte un modelo con capacidades externas de forma uniforme. Un servidor MCP puede exponer tres tipos de primitivas: <strong>herramientas</strong> (acciones invocables con parámetros), <strong>recursos</strong> (datos legibles identificados por URI, como un documento o un esquema) y <strong>prompts</strong> (plantillas reutilizables de interacción). El cliente descubre qué ofrece el servidor y el programa anfitrión decide qué se pone a disposición del modelo en cada tarea.</p>
+<div class="idea"><strong>Idea clave:</strong> MCP resuelve cómo se conecta una capacidad; no decide si esa capacidad debería existir, con qué permisos ni con qué granularidad. Eso sigue siendo diseño de arquitectura.</div>
+</div>
+
+<div class="card">
+<span class="tag green">Concepto</span>
+<h3>Una herramienta para un agente no es un endpoint REST renombrado</h3>
+<ul>
+<li><strong>Nombre y descripción son parte del contrato:</strong> el modelo elige herramienta leyendo su descripción; una descripción ambigua produce llamadas equivocadas aunque el esquema sea perfecto. Debe decir cuándo usarla, cuándo no y qué devuelve.</li>
+<li><strong>Granularidad por intención, no por tabla:</strong> exponer cada operación CRUD obliga al modelo a orquestar decenas de llamadas frágiles. Mejor herramientas orientadas a la tarea («obtener el estado de una integración con su último error») que primitivas demasiado finas, sin llegar a una herramienta monolítica que lo hace todo y no se puede auditar.</li>
+<li><strong>Esquema estricto y errores accionables:</strong> parámetros tipados y validados antes de ejecutar; errores que distinguen «corrige el parámetro», «reintenta» y «sin permiso, escala».</li>
+<li><strong>Respuestas acotadas:</strong> paginación, límites y resúmenes. Devolver miles de filas satura el contexto, encarece cada vuelta del bucle y mete datos innecesarios —a veces sensibles— en el registro.</li>
+<li><strong>Lectura y escritura separadas:</strong> permisos distintos, y las escrituras con efectos idempotentes o con aprobación humana. Lo que no debe pasar nunca simplemente no se expone como herramienta.</li>
+</ul>
+</div>
+
+<div class="card">
+<span class="tag">Diseño</span>
+<h3>Gobierno de un servidor MCP</h3>
+<p>Un servidor MCP es una dependencia y una superficie de integración más: identidad propia del agente que lo invoca, mínimo privilegio por herramienta, inventario y versiones fijadas, registro de cada llamada con sus parámetros redactados, y límites de coste y de llamadas por tarea. Cambiar la descripción o el esquema de una herramienta cambia el comportamiento del sistema completo, así que se versiona y se prueba con el conjunto de evaluación, igual que un cambio de modelo.</p>
+<div class="idea"><strong>Idea clave:</strong> ante un servidor MCP, las preguntas de arquitectura son las de siempre con un tercero: ¿quién llama, con qué permiso, qué puede tocar, qué queda registrado y qué pasa si se comporta mal?</div>
+</div>
+</section>
+
 <section id="glosario">
 <h2>Glosario mínimo</h2>
 <div class="grid">
@@ -352,10 +383,12 @@ a{color:var(--accent)}footer{border-top:1px solid var(--border);padding:26px 0;c
 <div class="card"><h3>Vault (bóveda de credenciales)</h3><p>Servicio que custodia credenciales sensibles (por ejemplo, tarjetas) bajo controles estrictos y entrega a cada actor solo permisos acotados, nunca el secreto en claro.</p></div>
 <div class="card"><h3>ADR</h3><p>Architecture Decision Record: documento breve que registra una decisión de arquitectura con su contexto, las alternativas consideradas y sus consecuencias.</p></div>
 <div class="card"><h3>Conjunto de evaluación (eval set)</h3><p>Colección de casos con resultado esperado que se ejecuta de forma repetible para comprobar si un cambio de modelo, prompt o herramientas mejora o empeora el sistema.</p></div>
+<div class="card"><h3>Servidor MCP</h3><p>Programa que expone herramientas, recursos y prompts a aplicaciones de IA mediante el Model Context Protocol, para que el modelo pueda usar capacidades externas de forma uniforme.</p></div>
+<div class="card"><h3>Recurso MCP</h3><p>Dato legible que un servidor MCP pone a disposición del contexto, identificado por una URI: un documento, un esquema o un registro. Se lee; no ejecuta acciones.</p></div>
 </div>
 </section>
 
 </main>
-<footer><div class="wrap">Cuaderno vivo: se actualiza con cada sesión de estudio. Última actualización: 24 de diciembre de 2026.</div></footer>
+<footer><div class="wrap">Cuaderno vivo: se actualiza con cada sesión de estudio. Última actualización: 28 de diciembre de 2026.</div></footer>
 </body>
 </html>
