@@ -358,6 +358,41 @@ a{color:var(--accent)}footer{border-top:1px solid var(--border);padding:26px 0;c
 </div>
 </section>
 
+<section>
+<h2>MCP: decisiones defendibles y sus trade-offs</h2>
+<p class="meta">Bloque de IA aplicada · Sesión del 29 de diciembre de 2026.</p>
+
+<div class="card">
+<span class="tag green">Criterio</span>
+<h3>¿MCP o conexión directa?</h3>
+<p>MCP compensa cuando varias aplicaciones anfitrionas van a consumir las mismas capacidades, o cuando interesa un descubrimiento uniforme y un catálogo gobernable de herramientas. Si hay un único consumidor interno y un flujo fijo, una API interna tipada o funciones del propio programa suelen bastar: el protocolo añade una superficie más que versionar, autenticar y parchear. La defensa es pagar el protocolo solo cuando hay reutilización real entre anfitriones.</p>
+</div>
+
+<div class="card">
+<span class="tag">Seguridad</span>
+<h3>Servidor propio o ajeno, local o remoto</h3>
+<p>Un servidor MCP de un tercero o de la comunidad da velocidad, pero es una dependencia con acceso a datos y, a veces, a credenciales: hay que valorar quién lo mantiene, cómo parchea, qué registra y qué información sale del perímetro. El despliegue también decide: un servidor local hereda los permisos de la máquina y de la persona que lo lanza (cómodo, pero difícil de auditar); uno remoto centraliza autenticación, límites y registro, a cambio de exponer una superficie de red y tener que resolver la multitenencia. En entornos regulados, el remoto con identidad propia suele defenderse mejor; en el equipo de un desarrollador, el local con alcance acotado puede bastar.</p>
+</div>
+
+<div class="card">
+<span class="tag green">Criterio</span>
+<h3>Cuántas herramientas ve cada agente</h3>
+<p>Cada descripción de herramienta ocupa contexto en cada vuelta del bucle y compite por la atención del modelo: con decenas de herramientas parecidas, la selección empeora. Frente a muchas primitivas finas tipo CRUD, suelen funcionar mejor pocas herramientas orientadas a la intención. Y aunque el catálogo sea amplio, cada agente debería ver solo una lista permitida según su tarea, igual que cada tercero integrado ve solo las APIs que le corresponden.</p>
+<div class="idea"><strong>Idea clave:</strong> el catálogo puede ser grande; la superficie visible para cada agente, pequeña.</div>
+</div>
+
+<div class="card">
+<h3>Autonomía de escritura por operación</h3>
+<ul>
+<li><strong>Lectura acotada sin datos sensibles:</strong> puede ir autónoma.</li>
+<li><strong>Escritura reversible o en desarrollo:</strong> autónoma con registro.</li>
+<li><strong>Efecto externo, dinero o producción:</strong> el agente prepara y una persona aprueba por operación.</li>
+<li><strong>Irreversible sin proceso de revisión:</strong> no se expone como herramienta.</li>
+</ul>
+<p>La idempotencia y el modo <em>dry-run</em> —simular y mostrar qué se haría antes de hacerlo— reducen el coste de un error. En conjunto, un servidor MCP se aprueba como una integración con un tercero: identidad, mínimo privilegio, inventario, registro y salida de emergencia.</p>
+</div>
+</section>
+
 <section id="glosario">
 <h2>Glosario mínimo</h2>
 <div class="grid">
@@ -385,10 +420,12 @@ a{color:var(--accent)}footer{border-top:1px solid var(--border);padding:26px 0;c
 <div class="card"><h3>Conjunto de evaluación (eval set)</h3><p>Colección de casos con resultado esperado que se ejecuta de forma repetible para comprobar si un cambio de modelo, prompt o herramientas mejora o empeora el sistema.</p></div>
 <div class="card"><h3>Servidor MCP</h3><p>Programa que expone herramientas, recursos y prompts a aplicaciones de IA mediante el Model Context Protocol, para que el modelo pueda usar capacidades externas de forma uniforme.</p></div>
 <div class="card"><h3>Recurso MCP</h3><p>Dato legible que un servidor MCP pone a disposición del contexto, identificado por una URI: un documento, un esquema o un registro. Se lee; no ejecuta acciones.</p></div>
+<div class="card"><h3>Lista permitida (allowlist)</h3><p>Conjunto explícito de herramientas o capacidades que un agente concreto puede ver y usar; todo lo que no está en la lista queda fuera de su alcance.</p></div>
+<div class="card"><h3>Dry-run</h3><p>Modo de simulación: el sistema calcula y muestra qué haría una operación sin ejecutarla, para revisarla antes de aplicar efectos reales.</p></div>
 </div>
 </section>
 
 </main>
-<footer><div class="wrap">Cuaderno vivo: se actualiza con cada sesión de estudio. Última actualización: 28 de diciembre de 2026.</div></footer>
+<footer><div class="wrap">Cuaderno vivo: se actualiza con cada sesión de estudio. Última actualización: 29 de diciembre de 2026.</div></footer>
 </body>
 </html>
