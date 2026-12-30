@@ -393,6 +393,37 @@ a{color:var(--accent)}footer{border-top:1px solid var(--border);padding:26px 0;c
 </div>
 </section>
 
+<section>
+<h2>Radar: la frontera de delegación se dibuja acción a acción</h2>
+<p class="meta">Bloque de IA aplicada · Sesión del 30 de diciembre de 2026.</p>
+
+<div class="card">
+<span class="tag green">Radar</span>
+<h3>Exponer por MCP no es delegar sin límites</h3>
+<p>Un patrón que se repite en las integraciones recientes con agentes: la capacidad se expone por componentes (por ejemplo, vía MCP) y la frontera de delegación se dibuja acción a acción. Buscar sin identificarse, escribir solo con cuenta vinculada y aprobación previa de cada publicación, editar campos concretos con límites cuantitativos (como un cambio de precio acotado a un porcentaje) y dejar fuera del alcance del agente las acciones con dinero —comprar y pagar— es una forma práctica de aplicar mínimo privilegio: cada acción tiene su nivel de autonomía, no la integración entera.</p>
+<div class="idea"><strong>Idea clave:</strong> la pregunta de diseño no es «¿conectamos el agente?», sino «¿qué acciones concretas puede hacer, con qué identidad, con qué límites y cuáles no se exponen?».</div>
+</div>
+
+<div class="card">
+<span class="tag">Seguridad</span>
+<h3>Identidad del agente, intención verificable y señales de riesgo</h3>
+<p>En pagos iniciados por agentes, las redes de tarjetas están combinando tres capas: credenciales verificadas que identifican al agente, tokenización para que nunca vea el número de tarjeta, y señales de identidad, fraude y comportamiento —incluidas puntuaciones de probabilidad de que una transacción la haya iniciado un agente— para que comercios y emisores distingan un agente autorizado de un abuso automatizado. A eso se suma la intención verificable: una evidencia comprobable de qué autorizó exactamente la persona, para poder contrastarla después con lo ejecutado.</p>
+</div>
+
+<div class="card">
+<span class="tag">Criterio</span>
+<h3>Responsabilidad cuando actúa un agente</h3>
+<p>Los reguladores empiezan a preguntar quién responde cuando un agente inicia pagos, comparte datos o da consentimiento en nombre de alguien. Las salvaguardas que se barajan son las mismas que pide un buen diseño: identidad verificable del agente, permisos acotados y revocables, registro de acciones a prueba de manipulación, confirmación humana para las acciones con consecuencias y mecanismos para suspender un agente que se comporta mal. La responsabilidad debe poder rastrearse hasta la persona o entidad que concedió o ejerció la autoridad; el agente no es una persona jurídica.</p>
+</div>
+
+<div class="card">
+<span class="tag green">Metodología</span>
+<h3>Revisión por evidencias y el muro de la revisión</h3>
+<p>Cuando los agentes escriben código más rápido de lo que las personas pueden leerlo, el cuello de botella se mueve a la revisión: las PR de agentes esperan más y se fusionan menos que las humanas. La respuesta madura no es leerlo todo ni aprobar a ciegas, sino revisar por evidencias: cada cambio llega con un paquete —especificación, diff, comprobaciones ejecutadas y su resultado frente a los criterios de aceptación, lo señalado y por qué, acciones del agente y coste— y la persona lee solo el código señalado. Una política de revisión firmada por quien responde del riesgo decide qué rutas y tipos de cambio exigen siempre lectura completa (autenticación, pagos, migraciones, cambios de esquema o de API pública), con muestreo semanal de lo aprobado por evidencias y vuelta a la lectura completa si los defectos que escapan suben.</p>
+<div class="idea"><strong>Idea clave:</strong> la unidad que una persona revisa puede pasar de «cada línea» a «la evidencia», solo si las comprobaciones han demostrado que cazan lo que cazaban los revisores.</div>
+</div>
+</section>
+
 <section id="glosario">
 <h2>Glosario mínimo</h2>
 <div class="grid">
@@ -422,10 +453,12 @@ a{color:var(--accent)}footer{border-top:1px solid var(--border);padding:26px 0;c
 <div class="card"><h3>Recurso MCP</h3><p>Dato legible que un servidor MCP pone a disposición del contexto, identificado por una URI: un documento, un esquema o un registro. Se lee; no ejecuta acciones.</p></div>
 <div class="card"><h3>Lista permitida (allowlist)</h3><p>Conjunto explícito de herramientas o capacidades que un agente concreto puede ver y usar; todo lo que no está en la lista queda fuera de su alcance.</p></div>
 <div class="card"><h3>Dry-run</h3><p>Modo de simulación: el sistema calcula y muestra qué haría una operación sin ejecutarla, para revisarla antes de aplicar efectos reales.</p></div>
+<div class="card"><h3>Intención verificable</h3><p>Evidencia comprobable de qué autorizó exactamente una persona para que un agente actuara en su nombre, contrastable después con lo ejecutado.</p></div>
+<div class="card"><h3>Paquete de evidencias</h3><p>Conjunto que acompaña a un cambio hecho por un agente: especificación, diff, comprobaciones y resultados frente a los criterios de aceptación, lo señalado y el coste; permite revisar sin leer cada línea.</p></div>
 </div>
 </section>
 
 </main>
-<footer><div class="wrap">Cuaderno vivo: se actualiza con cada sesión de estudio. Última actualización: 29 de diciembre de 2026.</div></footer>
+<footer><div class="wrap">Cuaderno vivo: se actualiza con cada sesión de estudio. Última actualización: 30 de diciembre de 2026.</div></footer>
 </body>
 </html>
