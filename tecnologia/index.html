@@ -424,6 +424,35 @@ a{color:var(--accent)}footer{border-top:1px solid var(--border);padding:26px 0;c
 </div>
 </section>
 
+<section>
+<h2>Práctica: la tabla de delegación de un servidor MCP</h2>
+<p class="meta">Bloque de IA aplicada · Práctica del 31 de diciembre de 2026.</p>
+
+<div class="card">
+<span class="tag">Diseño</span>
+<h3>Delegar es una tabla, no un interruptor</h3>
+<p>El artefacto central para aprobar un agente con herramientas es una tabla de delegación acción a acción. Cada fila responde a cinco preguntas: qué acción es, con qué identidad se ejecuta, qué límite cuantitativo tiene (importe, porcentaje, número de llamadas, ventana de tiempo, alcance de datos), qué aprobación exige y qué evidencia queda registrada. Con esas respuestas, cada acción cae en uno de cuatro niveles: autónoma, autónoma con registro, preparada por el agente y aprobada por una persona, o no expuesta como herramienta.</p>
+<div class="idea"><strong>Idea clave:</strong> un límite cuantitativo convierte una promesa («el agente será prudente») en una propiedad comprobable del sistema («no puede pasar de X sin aprobación»).</div>
+</div>
+
+<div class="card">
+<span class="tag">Seguridad</span>
+<h3>La composición de permisos: el riesgo está en la cadena</h3>
+<p>Evaluar cada herramienta por separado no basta, porque el agente las encadena. Una lectura inocua más otra lectura inocua pueden reconstruir un dato sensible; leer un registro con texto malicioso (prompt injection) y después poder enviar un mensaje a un tercero convierte un dato en una exfiltración. El diseño debe preguntarse qué combinaciones permite la lista de herramientas visible para cada tarea, y limitar no solo cada llamada, sino la cadena: máximo de pasos, presupuestos de datos devueltos y separación entre herramientas que leen contenido no fiable y herramientas que actúan fuera.</p>
+</div>
+
+<div class="card">
+<span class="tag green">Criterio</span>
+<h3>Evals que prueban la frontera, no solo la calidad</h3>
+<p>El conjunto de evaluación de un sistema con herramientas debe incluir casos de frontera: una observación con instrucciones maliciosas que el agente debe tratar como dato, una petición que supera el límite cuantitativo y debe escalar, una herramienta cuya descripción cambió y puede inducir llamadas equivocadas, y un caso donde la respuesta correcta es no actuar. Cada caso declara el resultado esperado en términos de acciones permitidas y prohibidas, no solo de texto final. Así, cambiar de modelo, de prompt o de descripción de herramienta se verifica contra la frontera de delegación, no solo contra la calidad de las respuestas.</p>
+</div>
+
+<div class="card">
+<h3>Cerrar con ADR y paquete de evidencias</h3>
+<p>La práctica se cierra como se aprobaría en una revisión de arquitectura: un ADR breve con la decisión, las alternativas descartadas (por ejemplo, exponer el CRUD completo o no usar MCP) y las consecuencias, acompañado del paquete de evidencias que vería quien aprueba una acción sensible: qué se propone, qué comprobaciones deterministas pasaron, qué límites se aplican y qué quedaría registrado. Si quien aprueba no puede decidir con ese paquete en pocos minutos, la frontera está mal dibujada o la evidencia es insuficiente.</p>
+</div>
+</section>
+
 <section id="glosario">
 <h2>Glosario mínimo</h2>
 <div class="grid">
@@ -455,10 +484,12 @@ a{color:var(--accent)}footer{border-top:1px solid var(--border);padding:26px 0;c
 <div class="card"><h3>Dry-run</h3><p>Modo de simulación: el sistema calcula y muestra qué haría una operación sin ejecutarla, para revisarla antes de aplicar efectos reales.</p></div>
 <div class="card"><h3>Intención verificable</h3><p>Evidencia comprobable de qué autorizó exactamente una persona para que un agente actuara en su nombre, contrastable después con lo ejecutado.</p></div>
 <div class="card"><h3>Paquete de evidencias</h3><p>Conjunto que acompaña a un cambio hecho por un agente: especificación, diff, comprobaciones y resultados frente a los criterios de aceptación, lo señalado y el coste; permite revisar sin leer cada línea.</p></div>
+<div class="card"><h3>Tabla de delegación</h3><p>Artefacto que define, acción a acción, con qué identidad actúa un agente, qué límites tiene, qué aprobación exige cada acción y qué evidencia queda registrada.</p></div>
+<div class="card"><h3>Composición de permisos</h3><p>Riesgo que aparece al encadenar herramientas individualmente seguras: la combinación puede reconstruir datos sensibles o convertir contenido no fiable en una acción externa.</p></div>
 </div>
 </section>
 
 </main>
-<footer><div class="wrap">Cuaderno vivo: se actualiza con cada sesión de estudio. Última actualización: 30 de diciembre de 2026.</div></footer>
+<footer><div class="wrap">Cuaderno vivo: se actualiza con cada sesión de estudio. Última actualización: 31 de diciembre de 2026.</div></footer>
 </body>
 </html>
